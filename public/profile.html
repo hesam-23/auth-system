@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profile</title>
+<link href="https://fonts.googleapis.com/css2?family=Aboreto&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="profile-container">
+  <h1>Welcome 👋</h1>
+  <h2 id="userEmail">hello@example.com</h2>
+
+ <h2>Auth System / Project Summary</h2>
+<ul>
+  <li>Core: Sign up (email & password), Login, Logout, password hashing with bcrypt</li>
+  <li>Validation: Valid email, unique email, min 8-character password, required fields</li>
+  <li>Error Handling: Inline feedback, incorrect email/password messages, crash prevention</li>
+  <li>Session / Access: Session-based login, protected pages, secure cookies (HttpOnly)</li>
+  <li>UX/UI: Clean and responsive forms, proper labels, loading & success states, mobile-friendly</li>
+  <li>Extras: Remember me, login attempt limit (anti brute-force), animated background logos/stars</li>
+  <li>Profile: Simple profile page with session-based access</li>
+  <li>Tech Stack: HTML, CSS, Vanilla JS, Node.js + Express, Session storage</li>
+</ul>
+
+<div class="note">
+  Tested on local server, works on laptop and mobile. Animations are non-synchronized for a natural effect.
+</div>
+
+  <form action="/logout" method="POST">
+    <button class="logout-btn">Logout</button>
+  </form>
+</div>
+
+<script>
+  // نمایش ایمیل کاربر
+  document.getElementById('userEmail').textContent = "Hello " + (sessionStorage.getItem('userEmail') || 'User');
+</script>
+
+</body>
+</html>

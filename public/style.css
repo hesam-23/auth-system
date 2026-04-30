@@ -1,0 +1,225 @@
+body {
+  font-family: 'Aboreto', cursive;
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+   background: linear-gradient(120deg, #e6ebef 0%, #ffffff 40%, #cfd6dc 60%, #e6ebef 100%);
+  
+  overflow: hidden;
+}
+
+
+
+/* کانتینر */
+.auth-wrapper {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+  z-index: 1;
+}
+
+/* کارت */
+.auth-container {
+  position: relative;
+  width: 320px;
+  padding: 2rem;
+  border-radius: 20px;
+  color: #fff;
+  overflow: hidden;
+
+  backdrop-filter: blur(3px);
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.2);
+
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  transition: 0.3s;
+}
+
+.auth-container:hover {
+  transform: translateY(-10px);
+}
+
+/* بک هر فرم */
+.register-box::before,
+.login-box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.5;
+}
+
+.register-box::before { background-image: url("images/24.svg"); }
+.login-box::before { background-image: url("images/24.svg"); }
+
+/* فرم */
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+label { margin-top: 10px; }
+
+input {
+  padding: 0.6rem;
+  border-radius: 8px;
+  border: none;
+  margin-top: 5px;
+}
+
+/* دکمه حرفه‌ای */
+button {
+  position: relative;
+  overflow: hidden;
+  margin-top: 15px;
+  padding: 0.8rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #fff;
+  background: linear-gradient(135deg, #555, #36b643);
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background: linear-gradient(135deg, #fff, #ccc);
+  color: #000;
+  transform: scale(1.05);
+}
+
+/* نور روی دکمه */
+button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.6), transparent);
+  transition: 0.5s;
+}
+
+button:hover::before { left: 100%; }
+button:active { transform: scale(0.95); }
+
+/* لودینگ */
+button.loading { pointer-events: none; color: transparent; }
+button.loading::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 3px solid #fff;
+  border-top: 3px solid transparent;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: spin 1s linear infinite;
+}
+@keyframes spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+/* پیام */
+.message { margin-top: 10px; font-size: 14px; color: red; }
+
+/* لوگو چشمک‌زن */
+#logoContainer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none; /* روی فرم‌ها کلیک رو بلاک نکنه */
+  z-index: 0; /* پشت فرم‌ها */
+}
+
+.logo {
+  position: absolute;
+  background: url("images/logo.svg") center/contain no-repeat;
+  width: 50px;
+  height: 50px;
+  animation: twinkle 2s infinite;
+}
+
+@keyframes twinkle {
+  0%   { opacity: 0.1; }
+  50%  { opacity: 1; }
+  100% { opacity: 0.1; }
+}
+
+
+
+
+ body {
+    font-family: 'Aboreto', cursive;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: url("images/78.jpg") center/cover no-repeat fixed;
+    color: #ffffff;
+  }
+
+  .profile-container {
+    background: rgba(65, 64, 64, 0.6);
+    backdrop-filter: blur(0px);
+    border-radius: 12px;
+    padding: 2rem;
+    max-width: 600px;
+    width: 90%;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  }
+
+  h1, h2 {
+    text-align: center;
+    margin: 0.5rem 0;
+  }
+
+  ul {
+    list-style: none;
+    padding-left: 0;
+  }
+
+  ul li::before {
+    content: "✔️";
+    margin-right: 0.5rem;
+  }
+
+  li {
+    margin: 0.5rem 0;
+  }
+
+  .logout-btn {
+    display: block;
+    margin: 1.5rem auto 0;
+    padding: 0.8rem 2rem;
+    background: #000000;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.2s;
+  }
+
+  .logout-btn:hover {
+    background: #ff0000;
+      color: #ffffff;
+    
+  }
+
+  .note {
+    margin-top: 1rem;
+    font-size: 14px;
+    text-align: center;
+    color: #ccc;
+  }
+
+  @media(max-width: 480px){
+    .profile-container {
+      padding: 1rem;
+    }
+  }

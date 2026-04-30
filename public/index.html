@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auth System</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Aboreto&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="auth-wrapper">
+
+  <!-- ثبت نام -->
+  <div class="auth-container register-box">
+    <h2>Sign Up</h2>
+    <form id="registerForm">
+      <label>Email</label>
+      <input type="email" id="regEmail" required>
+
+      <label>Password</label>
+      <input type="password" id="regPassword" required>
+
+      <button id="registerBtn">Register</button>
+      <div class="message" id="registerMsg"></div>
+    </form>
+  </div>
+
+  <!-- لاگین -->
+  <div class="auth-container login-box">
+    <h2>Sign In</h2>
+    <form id="loginForm">
+      <label>Email</label>
+      <input type="email" id="loginEmail" required>
+
+      <label>Password</label>
+      <input type="password" id="loginPassword" required>
+
+      <button id="loginBtn">Login</button>
+      <div class="message" id="loginMsg"></div>
+    </form>
+  </div>
+
+</div>
+
+<!-- لوگوهای چشمک‌زن -->
+<div id="logoContainer"></div>
+
+<script>
+// --- ثبت نام ---
+const registerForm = document.getElementById('registerForm');
+const registerBtn = document.getElementById('registerBtn');
+const registerMsg = document.getElementById('registerMsg');
+
+registerForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const email = document.getElementById('regEmail').value.trim();
+  const password = document.getElementById('regPassword').value.trim();
+
+  if(password.length < 8) { 
+    registerMsg.style.color = "red";
+    registerMsg.textContent = "Password too short";
+    return;
+  }
+
+  registerBtn.classList.add("loading");
+
+  try {
+    const res = await fetch('/register', {
+      method: 'POST',
+      headers: {'Content-Type':'application/x-www-form-urlencoded'},
+      body: `email=${encodeURIComponent(email)}&password=${encodeURIComponent(password)}`
+    });
+
+    const text = await res.text();
+    registerBtn.classList.remove("loading");
+
+    if(text.includes('successful')) {
+      registerMsg.style.color = "green";
+      registerMsg.textContent = "Registered successfully!";
+      sessionStorage.setItem('userEmail', email);
+      window.location.href = "/profile.html";
+    } else {
+      registerMsg.style.color = "red";
+      registerMsg.textContent = text;
+    }
+
+  } catch(err){
+    registerBtn.classList.remove("loading");
+    registerMsg.style.color = "red";
+    registerMsg.textContent = "Server connection error";
+  }
+});
+
+// --- لاگین ---
+const loginForm = document.getElementById('loginForm');
+const loginBtn = document.getElementById('loginBtn');
+const loginMsg = document.getElementById('loginMsg');
+
+loginForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginPassword').value.trim();
+
+  if(password.length < 8){
+    loginMsg.style.color = "red";
+    loginMsg.textContent = "Password too short";
+    return;
+  }
+
+  loginBtn.classList.add("loading");
+
+  try {
+    const res = await fetch('/login', {
+      method: 'POST',
+      headers: {'Content-Type':'application/x-www-form-urlencoded'},
+      body: `email=${encodeURIComponent(email)}&password=${encodeURIComponent(password)}`
+    });
+
+    const text = await res.text();
+    loginBtn.classList.remove("loading");
+
+    if(text.includes('success')) {
+      loginMsg.style.color = "green";
+      loginMsg.textContent = "Login successful!";
+      sessionStorage.setItem('userEmail', email);
+      window.location.href = "/profile.html";
+    } else {
+      loginMsg.style.color = "red";
+      loginMsg.textContent = "Incorrect email or password";
+    }
+
+  } catch(err){
+    loginBtn.classList.remove("loading");
+    loginMsg.style.color = "red";
+    loginMsg.textContent = "Server connection error";
+  }
+});
+
+// --- لوگوهای چشمک‌زن ---
+const logoContainer = document.getElementById('logoContainer');
+const logos = [];
+const logoCount = 20; // تعداد لوگوها
+
+for (let i=0; i<logoCount; i++){
+  const logo = document.createElement('div');
+  logo.classList.add('logo');
+  logo.style.top = Math.random() * 90 + '%';
+  logo.style.left = Math.random() * 90 + '%';
+  const size = 30 + Math.random()*40;
+  logo.style.width = size + 'px';
+  logo.style.height = size + 'px';
+  // مدت زمان متفاوت برای ناهماهنگی
+  logo.style.animationDuration = (1 + Math.random()*2) + 's';
+  logos.push(logo);
+  logoContainer.appendChild(logo);
+}
+</script>
+
+</body>
+</html>
